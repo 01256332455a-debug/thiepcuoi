@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Thiệp cưới — Minh & Trang</title>
+  <style>
+    body{font-family:Arial,sans-serif;margin:0;background:linear-gradient(180deg,#fff7fb,#fff);color:#333;overflow-x:hidden}
+    .container{max-width:900px;margin:auto;padding:20px;animation:fadeIn 2s ease-in}
+    header{text-align:center;padding:40px 0;animation:slideDown 2s ease-out}
+    h1{color:#b45f9c;margin-bottom:10px;font-size:2.2em}
+    .muted{color:#777}
+    .gallery{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+    .gallery img{width:45%;border-radius:8px;object-fit:cover;transition:transform .3s}
+    .gallery img:hover{transform:scale(1.05)}
+    .map iframe{width:100%;height:250px;border-radius:8px;border:0}
+    .card{background:#fff;padding:16px;border-radius:12px;box-shadow:0 3px 8px rgba(0,0,0,0.05);margin-top:16px;animation:fadeInUp 1.5s ease forwards}
+    input,textarea{width:100%;padding:8px;margin-top:4px;border-radius:6px;border:1px solid #ddd}
+    button{margin-top:8px;background:#b45f9c;color:#fff;padding:8px 12px;border:none;border-radius:6px;cursor:pointer;transition:background .3s}
+    button:hover{background:#9c4a86}
+    footer{text-align:center;margin-top:20px;color:#777}
+    @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+    @keyframes fadeInUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+    @keyframes slideDown{from{opacity:0;transform:translateY(-30px)}to{opacity:1;transform:translateY(0)}}
+    .petal{position:fixed;top:-10px;width:14px;height:14px;background:rgba(255,182,193,0.8);border-radius:50%;animation:fall 8s linear infinite}
+    @keyframes fall{0%{transform:translateY(0) rotate(0deg)}100%{transform:translateY(110vh) rotate(720deg)}}
+  </style>
+</head>
+<body>
+  <audio autoplay loop>
+    <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_8bfae46c1d.mp3?filename=romantic-background-110397.mp3" type="audio/mpeg">
+  </audio>
+  <div class="container">
+    <header>
+      <h1>Minh & Trang</h1>
+      <div class="muted">Lễ cưới: 20.12.2025 — Hà Nội</div>
+      <p class="muted">Cảm ơn bạn đã đến chung vui cùng chúng mình 💕</p>
+    </header>
+
+    <section class="card">
+      <h3>Thông tin buổi lễ</h3>
+      <p><strong>Nhà gái:</strong> 07:30, Nhà Văn Hóa Xã, Phường Cầu Giấy, Hà Nội</p>
+      <p><strong>Nhà trai:</strong> 10:00, Nhà Hàng Hoa Sen, Quận Ba Đình, Hà Nội</p>
+      <div class="map"><iframe src="https://www.google.com/maps?q=Hanoi,Vietnam&output=embed"></iframe></div>
+    </section>
+
+    <section class="card">
+      <h3>Album ảnh</h3>
+      <div class="gallery">
+        <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?q=80&w=800" alt="1">
+        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=800" alt="2">
+      </div>
+    </section>
+
+    <section class="card">
+      <h3>Gửi lời chúc</h3>
+      <form id="wishForm">
+        <input id="guestName" placeholder="Tên của bạn" required>
+        <textarea id="guestWish" rows="3" placeholder="Lời chúc..." required></textarea>
+        <button type="submit">Gửi lời chúc</button>
+      </form>
+      <div id="wishesList" class="muted" style="margin-top:10px">Chưa có lời chúc nào</div>
+    </section>
+
+    <section class="card">
+      <h3>Gửi quà</h3>
+      <p>Tên TK: <strong>Lê Minh</strong></p>
+      <p>Ngân hàng: Vietcombank — <span class="muted">0123456789</span></p>
+    </section>
+
+    <footer>© Minh & Trang — 2025</footer>
+  </div>
+
+  <script>
+    // Petal effect
+    for(let i=0;i<20;i++){let p=document.createElement('div');p.className='petal';p.style.left=Math.random()*100+'vw';p.style.animationDuration=6+Math.random()*5+'s';p.style.animationDelay=Math.random()*5+'s';document.body.appendChild(p);}
+
+    // Wish form
+    const form=document.getElementById('wishForm');const list=document.getElementById('wishesList');function render(arr){if(!arr.length){list.textContent='Chưa có lời chúc nào';return;}list.innerHTML=arr.map(w=>`<div><b>${w.name}</b>: ${w.text}</div>`).join('');}
+    form.addEventListener('submit',e=>{e.preventDefault();const n=document.getElementById('guestName').value.trim();const t=document.getElementById('guestWish').value.trim();if(!n||!t)return;const raw=localStorage.getItem('wishes_fx');const arr=raw?JSON.parse(raw):[];arr.unshift({name:n,text:t});localStorage.setItem('wishes_fx',JSON.stringify(arr));render(arr);form.reset();});
+    render(JSON.parse(localStorage.getItem('wishes_fx')||'[]'));
+  </script>
+</body>
+</html>
